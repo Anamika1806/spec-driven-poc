@@ -1,0 +1,39 @@
+openapi: 3.0.0
+info:
+  title: UPI SDD API
+  version: 1.0.0
+
+paths:
+  /payments:
+    post:
+      summary: Create payment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [payerVpa, payeeVpa, amount]
+              properties:
+                payerVpa:
+                  type: string
+                payeeVpa:
+                  type: string
+                amount:
+                  type: number
+      responses:
+        '200':
+          description: OK
+
+  /payments/{id}:
+    get:
+      summary: Get payment
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
